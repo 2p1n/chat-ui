@@ -8,6 +8,7 @@ import { TextField, Button, List, ListItem, Typography } from "@mui/material";
 
 const App = () => {
     const [nickname, setNickname] = useState("");
+    const [chatroomId, setChatroomId] = useState("");
     const [message, setMessage] = useState("");
     const [messages, setMessages] = useState([]);
     const [client, setClient] = useState(null);
@@ -33,8 +34,8 @@ const App = () => {
     }, []);
 
     const sendMessage = () => {
-        if (client && message.trim() && nickname.trim()) {
-            const chatMessage = { nickname, message };
+        if (client && message.trim() && nickname.trim() && chatroomId.trim()) {
+            const chatMessage = { nickname, message, chatroomId };
             client.publish({ destination: "/app/chat", body: JSON.stringify(chatMessage) });
             console.log("THE CHAT MESSAGE:" + JSON.stringify(chatMessage));
             setMessage("");  // Clear the input field
@@ -67,6 +68,13 @@ const App = () => {
                 fullWidth
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
+                margin="normal"
+            />
+            <TextField
+                label="ChatroomID"
+                fullWidth
+                value={chatroomId}
+                onChange={(e) => setChatroomId(e.target.value)}
                 margin="normal"
             />
             <Button variant="contained" color="primary" onClick={sendMessage} fullWidth>
